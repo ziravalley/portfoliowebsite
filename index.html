@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fafafa;
+      color: #333;
+    }
+    header {
+      background: #c94f7c;
+      color: white;
+      padding: 12px 20px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav a {
+      color: white;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+   
+    .card-row {
+      display: flex;
+      gap: 15px;
+      padding: 20px;
+      justify-content: center;
+    }
+    .card {
+      flex: 1 1 220px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      padding: 12px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    .card img {
+      max-width: 100%;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+   
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      gap: 10px;
+      padding: 20px;
+    }
+    .g-header { grid-area: header; background:#c94f7c; color:white; padding: 10px; border-radius: 4px; }
+    .g-sidebar { grid-area: sidebar; background: #f0f0f0; padding: 10px; border-radius: 4px; }
+    .g-main { grid-area: main; background: white; padding: 10px; border-radius: 4px; border: 1px solid #ddd; }
+    .g-footer { grid-area: footer; background: #c94f7c; color:white; padding: 10px; border-radius: 4px; text-align: center; }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 20px;
+    }
+    .gallery figure {
+      margin: 0;
+      position: relative;
+    }
+    .gallery img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+    }
+    .gallery figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      text-align: center;
+      opacity: 0;
+      padding: 5px;
+      transition: 0.3s;
+      border-radius: 0 0 4px 4px;
+    }
+    .gallery figure:hover figcaption {
+      opacity: 1;
+    }
+
+  
+    .portfolio {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      padding: 20px;
+    }
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #c94f7c;
+      color: white;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .portfolio-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+    .projects {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-card {
+      flex: 1 1 200px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: white;
+      padding: 10px;
+      text-align: center;
+    }
+    .portfolio-footer {
+      background: #c94f7c;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <div class="logo">Student Portfolio</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="card-row">
+    <div class="card">
+      <img src="https://picsum.photos/250/120" alt="Sample image 1">
+      <h3>Web Design</h3>
+      <p>Simple and responsive layouts.</p>
+      <button>See more</button>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/251/120" alt="Sample image 2">
+      <h3>Mobile Apps</h3>
+      <p>Creative and user-friendly apps.</p>
+      <button>See more</button>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/252/120" alt="Sample image 3">
+      <h3>Game Projects</h3>
+      <p>Fun and interactive games.</p>
+      <button>See more</button>
+    </div>
+  </section>
+  
+
+  <section class="grid-layout">
+    <div class="g-header">Header</div>
+    <div class="g-sidebar">Sidebar</div>
+    <div class="g-main">Main Content</div>
+    <div class="g-footer">Footer</div>
+  </section>
+
+
+  <section class="gallery">
+    <figure>
+      <img src="https://i.postimg.cc/50kFB1D1/e8a2f15d850cc488e8fd619de9464817.jpg" alt="">
+      <figcaption>Design 1</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/VsxRrQMC/8547dd208a4480a04967a4ac11d17c2f.jpg" alt="">
+      <figcaption>Design 2</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/VkDnF3Sp/a1bda6154ea04048f19bddc25e2b08ac.jpg" alt="">
+      <figcaption>Design 3</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/T375bgSc/93c84a613dc5d41bb6618b9db88ffcc6.jpg" alt="">
+      <figcaption>Design 4</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/wxXtVSZv/7b414f40fc0cd704f67fc3794782b95f.jpg" alt="">
+      <figcaption>Design 5</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/9fw0qSyF/1f74a34b4ba90adf628a4f9731dea420.jpg" alt="">
+      <figcaption>Design 6</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/206" alt="">
+      <figcaption>Design 7</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/RF9mVbd5/1c15b159d7004fd53604723a3e9b9650.jpg" alt="">
+      <figcaption>Design 8</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.postimg.cc/jSmdKXBd/054548353567560a61cd0f423a2e88f5.jpg" alt="">
+      <figcaption>Design 9</figcaption>
+    </figure>
+  </section>
+
+
+  <section class="portfolio">
+    <div class="portfolio-header">
+      <div>My Portfolio</div>
+      <div>Links</div>
+    </div>
+    <div class="portfolio-main">
+      <div class="projects">
+        <div class="project-card">
+          <h3>Portfolio Website</h3>
+          <p>Personal site project</p>
+        </div>
+        <div class="project-card">
+          <h3>Photo Gallery</h3>
+          <p>Responsive gallery layout</p>
+        </div>
+      </div>
+      <aside>
+        <h3>About me</h3>
+        <p>Student learning HTML & CSS</p>
+      </aside>
+    </div>
+    <div class="portfolio-footer">© Madina Sadykova MT-2403</div>
+  </section>
+</body>
+</html>
